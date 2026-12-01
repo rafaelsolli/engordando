@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="origin">
+  <title>engordando</title>
+  <script>
+    // Página do endereço antigo (o dos cartazes): leva pro site novo com o que estava salvo neste navegador.
+    // Vai depois do "#", que não chega a servidor nenhum.
+    (function () {
+      var destino = 'https://engordando.web.app/', dados = {};
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (/^engordando:(email|tema|semDoacao|cupom:.+)$/.test(k)) dados[k.slice(11)] = localStorage.getItem(k);
+        }
+      } catch (e) { /* sem storage */ }
+      location.replace(destino + (Object.keys(dados).length ? '#m=' + encodeURIComponent(JSON.stringify(dados)) : ''));
+    })();
+  </script>
+</head>
+<body><p><a href="https://engordando.web.app/">a vendinha mudou pra cá</a></p></body>
+</html>
